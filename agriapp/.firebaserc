@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "uzhavanin-nanban": {
+      "hosting": {
+        "uzhavanin-nanban": [
+          "uzhavanin-nanban"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

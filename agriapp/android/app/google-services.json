@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1025102298995",
+    "project_id": "uzhavanin-nanban",
+    "storage_bucket": "uzhavanin-nanban.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025102298995:android:01c0aa6917a53bd9888f06",
+        "android_client_info": {
+          "package_name": "com.example.agriapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBR7bVeo5tzsMvO6cPo-4RBTGmx6UNmehQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
