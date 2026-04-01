@@ -1,18 +1,19 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'dart:typed_data'; // Vibration pattern-ku idhu venum
+import 'dart:typed_data'; 
 
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
 
-  static Future<void> init() async {
-    // Android Initialization
+  // Standard Initialization for the service
+  static Future<void> initialize() async {
+    // Android Settings
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const InitializationSettings initializationSettings =
         InitializationSettings(android: initializationSettingsAndroid);
 
-    // Permission request logic (Android 13+ ku idhu romba mukkhiyam)
+    // Permission request logic for Android 13+
     await _notificationsPlugin
         .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
@@ -20,29 +21,30 @@ class NotificationService {
     await _notificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (details) {
-        // ⭐ Logic: Notification click panna enna aaganum-nu inga add pannikalam
+        // Logic for when the notification is clicked
         print("Notification clicked: ${details.payload}");
       },
     );
   }
 
-  static Future<void> showRainAlert(String time, int chance) async {
-    // ⭐ STRONG VIBRATION PATTERN (Long vibration for 70%+ alerts)
-    // Format: [wait, vibrate, wait, vibrate...] in milliseconds
+  // --- UPDATED WEATHER ALERT ---
+  // Now accepts title and body from ApiService to show real-time weather info
+  static Future<void> showWeatherAlert(String title, String body) async {
+    // Strong vibration pattern for high-priority alerts
     final Int64List vibrationPattern = Int64List.fromList([0, 1000, 500, 1000]);
 
     AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'rain_alerts_channel', 
-      'High Priority Rain Alerts',
-      channelDescription: 'Weather predictions above 70%',
+      'weather_alerts_channel', 
+      'High Priority Weather Alerts',
+      channelDescription: 'Weather predictions and emergency crop alerts',
       importance: Importance.max,
       priority: Priority.high,
       enableVibration: true,
-      vibrationPattern: vibrationPattern, // Custom vibration applied
+      vibrationPattern: vibrationPattern,
       playSound: true,
       styleInformation: BigTextStyleInformation(
-        'Innaikku **$time** mni-ku unga location-la mazhai vara **$chance%** vaayppu irukku. Payirgalai paadhugaakka thayaraaga irunga!',
-        contentTitle: '🌧️ Heavy Rain Alert ($chance%)',
+        body,
+        contentTitle: title,
         summaryText: 'Weather Update',
       ),
     );
@@ -51,20 +53,26 @@ class NotificationService {
 
     await _notificationsPlugin.show(
       DateTime.now().millisecond, // Unique ID for every alert
-      '🌧️ Mazhai Alert!', 
-      'Innaikku $time mni-ku $chance% mazhai vara vaayppu irukku.',
+      title, 
+      body,
       notificationSettings,
       payload: 'weather_screen',
     );
   }
 
-  // General low-priority alert (Optional)
-  static Future<void> showSimpleAlert(String msg) async {
+  // General low-priority info alerts
+  static Future<void> showSimpleAlert(String title, String body) async {
     const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'general_alerts', 'General',
+      'general_alerts', 
+      'General Information',
       importance: Importance.low,
       priority: Priority.low,
     );
-    await _notificationsPlugin.show(1, 'Agri Info', msg, const NotificationDetails(android: androidDetails));
+    await _notificationsPlugin.show(
+      1, 
+      title, 
+      body, 
+      const NotificationDetails(android: androidDetails)
+    );
   }
 }

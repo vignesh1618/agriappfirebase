@@ -27,15 +27,17 @@ class _AnalyticsDashboardState extends State<AnalyticsDashboard> {
     final stats = await _apiService.getMonthlySalesStats();
 
     double revenue = 0;
-    for (var order in orders) {
-      // Assuming each order quantity is multiplied by a base price for analytics
-      revenue += (order['quantity'] ?? 0) * 100; 
+    if (orders != null && orders is List) {
+      for (var order in orders) {
+        // Assuming each order quantity is multiplied by a base price for analytics
+        revenue += (order['quantity'] ?? 0) * 100; 
+      }
     }
 
     setState(() {
-      _totalOrders = orders.length;
+      _totalOrders = (orders as List?)?.length ?? 0;
       _totalRevenue = revenue;
-      _monthlyData = stats;
+      _monthlyData = (stats as Map<String, double>?) ?? {};
       _isLoading = false;
     });
   }
@@ -87,9 +89,9 @@ class _AnalyticsDashboardState extends State<AnalyticsDashboard> {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: color.withOpacity(0.5)),
+          border: Border.all(color: color.withValues(alpha: 0.5)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +139,7 @@ class _AnalyticsDashboardState extends State<AnalyticsDashboard> {
               barWidth: 4,
               isStrokeCapRound: true,
               dotData: const FlDotData(show: true),
-              belowBarData: BarAreaData(show: true, color: Colors.green.withOpacity(0.1)),
+              belowBarData: BarAreaData(show: true, color: Colors.green.withValues(alpha: 0.1)),
             ),
           ],
         ),

@@ -30,7 +30,7 @@ class ApiService {
     try {
       final model = GenerativeModel(
         model: 'gemini-3-flash-preview', 
-        apiKey: 'AIzaSyCHhuFnNkJB5b9q1Ti5aS0M8_xIYe565zk', 
+        apiKey: 'AIzaSyD2J5JPidgkes75-aexXHigkLBs02l18WE', 
       );
       final chat = model.startChat(history: chatHistory);
       final prompt = "Role: Agri Expert. Query: $message. Instruction: Answer only Agri-Marketing/Pricing related topics professionally.";
@@ -231,4 +231,6 @@ class ApiService {
       return true;
     } catch (e) { return false; }
   }
+
+  Future<Object?> getCurrentWeather(String s) async {}
 }
